@@ -72,12 +72,12 @@ output * {
     bg $(ls ~/Wallpapers/bg_* | head -n 1) fill
 }
 
-output DP-1 {
-    pos 0 0
+output DP-3 {
+    pos 0 280
 }
 
-output DP-3 {
-    pos 2560 0
+output HDMI-A-1 {
+    pos 1920 0
 }
 
 # Laptop
