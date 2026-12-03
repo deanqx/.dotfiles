@@ -97,6 +97,9 @@
   (setq initial-scratch-message "")
   (setq mode-line-collapse-minor-modes t)
   (setq compile-command "")
+  (setq ediff-highlight-all-diffs t)
+  (setq ediff-split-window-function 'split-window-horizontally)
+  (setq ediff-window-setup-function 'ediff-setup-windows-plain)
 #+end_src
 
 ** Evil Mode (vim keybindings)
