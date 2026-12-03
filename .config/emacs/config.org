@@ -96,6 +96,7 @@
   (setq inhibit-startup-screen t)
   (setq initial-scratch-message "")
   (setq mode-line-collapse-minor-modes t)
+  (setq compile-command "")
 #+end_src
 
 ** Evil Mode (vim keybindings)
@@ -175,15 +176,9 @@
     (qx/leader-def
       "." '(find-file :which-key "Find file")
       "/" '(consult-ripgrep :which-key "Grep in project")
+      "c" '(compile :which-key "Exec compile command")
+      "p" '(project-switch-project :which-key "Switch project")
       "SPC" '(project-find-file :which-key "Find file"))
-    (qx/leader-def
-      "b" '(:ignore t :which-key "buffer")
-      "b b" '(switch-to-buffer :which-key "Switch buffer")
-      "b k" '(kill-current-buffer :which-key "Kill buffer"))
-    (qx/leader-def
-      "c" '(:ignore t :which-key "buffer")
-      "c n" '(mc/mark-next-like-this :which-key "Multicursor mark next")
-      "c p" '(mc/mark-previous-like-this :which-key "Multicursor mark previous"))
     (qx/leader-def
       "e" '(:ignore t :which-key "eval")
       "e c" '((lambda () (interactive) (load-file (expand-file-name "init.el" user-emacs-directory)))
@@ -202,19 +197,17 @@
       "g g" '(magit-status :which-key "Open magit")
       "g L" '(magit-log-buffer-file :which-key "Git file log"))
     (qx/leader-def
-      "h" '(:ignore t :which-key "help")
-      "h f" '(describe-function :which-key "Describe function")
-      "h v" '(describe-variable :which-key "Describe variable"))
-    (qx/leader-def
       "n" '(:ignore t :which-key "notes")
       "n f" '((lambda () (interactive) (let ((default-directory org-directory)) (call-interactively #'find-file))) :which-key "Find note"))
+    (qx/leader-def
+      "m" '(:ignore t :which-key "multicursor")
+      "m n" '(mc/mark-next-like-this :which-key "Multicursor mark next")
+      "m p" '(mc/mark-previous-like-this :which-key "Multicursor mark previous"))
     (qx/leader-def
       "o" '(:ignore t :which-key "open")
       "o -" '(dired-jump :which-key "Open Dired")
       "o p" '(pass :which-key "Open pass")
-      "o t" '(ghostel :which-key "Open Terminal"))
-    (qx/leader-def
-      "p" '(project-switch-project :which-key "Switch project")))
+      "o t" '(ghostel :which-key "Open Terminal")))
 
 #+end_src
 
