@@ -74,9 +74,15 @@ sudo systemctl enable ly@tty1
 sudo systemctl disable getty@tty1
 ```
 
+For a background at the login screen, edit `/etc/ly/config.ini`:
+
+```ini
+animation = gameoflife
+```
+
 To add environment variables for every program, edit `/etc/ly/config.ini`:
 
-```
+```ini
 login_cmd = /etc/ly/login.sh
 ```
 

@@ -96,8 +96,8 @@ bindsym $mod+x exec "fuzzel"
 bindsym $mod+t exec "ghostty"
 # launch file explorer
 bindsym $mod+e exec "nautilus"
-# lock desktop and suspend
-bindsym $mod+b exec "systemctl suspend && swaylock"
+# suspend and if available also lock desktop
+bindsym $mod+b exec "ly-lock & sleep 0.3; systemctl suspend"
 
 # --- Screenshots (https://wiki.archlinux.org/title/Screen_capture#Wayland)
 # selection of screen
