@@ -477,9 +477,10 @@
 #+begin_src emacs-lisp
   (setq org-directory "~/.org/")
 
-  ;; fix return is not following links
   (add-hook 'org-mode-hook
             (lambda ()
+              (org-indent-mode -1)
+              ;; fix return is not following links
               (evil-local-set-key 'normal (kbd "RET") #'org-open-at-point)))
 #+end_src
 
@@ -498,6 +499,32 @@
   (add-hook 'org-mode-hook 'org-indent-mode)
   (use-package org-bullets :ensure t :config
     (add-hook 'org-mode-hook (lambda () (org-bullets-mode 1))))
+#+end_src
+
+*** Inline Latex preview
+
+#+begin_src emacs-lisp
+  (with-eval-after-load 'org
+    (setq org-preview-latex-default-process 'dvisvgm
+          org-startup-with-latex-preview t)
+    (plist-put org-format-latex-options :scale 1.3)
+    (plist-put org-format-latex-options :background "Transparent")
+
+    (defun qx/org-latex-preview-mask (beg end &rest _)
+      "Add a heuristic mask to LaTeX preview images between BEG and END."
+      (dolist (ov (overlays-in beg end))
+        (when (eq (overlay-get ov 'org-overlay-type) 'org-latex-overlay)
+          (let ((img (overlay-get ov 'display)))
+            (when (and (eq (car-safe img) 'image)
+                       (not (plist-member (cdr img) :mask)))
+              (overlay-put ov 'display
+                           (append img '(:mask (heuristic (0 0 0))))))))))
+
+    (advice-add 'org--make-preview-overlay :after #'qx/org-latex-preview-mask))
+
+  (use-package org-fragtog
+    :ensure t
+    :hook (org-mode . org-fragtog-mode))
 #+end_src
 
 *** Autoformatting

@@ -100,9 +100,6 @@ exec "$@"
 sudo systemctl enable --now ntpd
 ```
 
-TODO
-systemctl --user enable --now waybar
-
 ### 4.4 SSH Password Caching
 
 ```sh
@@ -149,6 +146,25 @@ For spell checking:
 ```sh
 sudo pacman -S enchant hunspell-de hunspell-en-us
 ```
+
+For Latex support:
+
+```sh
+sudo pacman -S texlive-basic \
+texlive-binextra \
+texlive-fontsrecommended \
+texlive-plaingeneric \
+texlive-latex \
+texlive-latexextra \
+texlive-latexrecommended
+```
+
+- `texlive-basic`: Core engine and base tools
+- `texlive-binextra`: Includes dvipng and dvisvgm, which Org uses to turn formulas into images
+- `texlive-fontsrecommended`: Standard fonts
+- `texlive-latex`: LaTeX base
+- `texlive-latexextra`: Extra packages, including several Org's default export header uses
+- `texlive-latexrecommended`: amsmath, graphicx, hyperref, ...
 
 Install Doom Emacs:
 
@@ -284,7 +300,7 @@ paru -S ttf-apple-emoji
 
 ### Git config
 
-To keep for example `git log` on screen after quitting.
+To keep for example `git log` on screen after quitting:
 
 ```sh
 git config --global core.pager "less -X"
