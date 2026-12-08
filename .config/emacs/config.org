@@ -15,6 +15,7 @@
   - [[#fuzzy-finding][Fuzzy Finding]]
 - [[#editor][Editor]]
   - [[#indentation][Indentation]]
+  - [[#undo-tree][Undo Tree]]
   - [[#multiple-cursors][Multiple Cursors]]
   - [[#completion-popup-ui][Completion Popup UI]]
   - [[#search-consult][Search: Consult]]
@@ -109,9 +110,10 @@
     :ensure t
     :demand t
     :init
-    (setq evil-want-keybinding nil
-          evil-want-integration t)
-    (setq evil-want-C-u-scroll t
+    (setq evil-undo-system 'undo-redo
+          evil-want-keybinding nil
+          evil-want-integration t
+          evil-want-C-u-scroll t
           evil-want-C-u-delete t
           evil-want-C-g-bindings t
           evil-want-Y-yank-to-eol t)
@@ -135,6 +137,7 @@
   (setq select-enable-clipboard nil)
 
   (keymap-global-set "C-S-v" #'clipboard-yank)
+  (keymap-set isearch-mode-map "C-S-v" #'isearch-yank-x-selection)
   (keymap-global-set "<escape>" #'keyboard-escape-quit)
   (setq scroll-margin 8)
   (setq display-line-numbers-type 'relative)
@@ -181,6 +184,7 @@
       "/" '(consult-ripgrep :which-key "Grep in project")
       "c" '(compile :which-key "Exec compile command")
       "p" '(project-switch-project :which-key "Switch project")
+      "u" '(vundo :which-key "Undo history")
       "SPC" '(project-find-file :which-key "Find file"))
     (qx/leader-def
       "e" '(:ignore t :which-key "eval")
@@ -316,6 +320,15 @@
     :hook ((prog-mode text-mode conf-mode) . dtrt-indent-mode)
     :custom
     (dtrt-indent-verbosity 0))
+#+end_src
+
+** Undo Tree
+
+#+begin_src emacs-lisp
+  (use-package vundo
+    :ensure t
+    :config
+    (setq vundo-glyph-alist vundo-unicode-symbols))
 #+end_src
 
 ** Multiple Cursors
