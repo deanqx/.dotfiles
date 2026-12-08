@@ -257,15 +257,16 @@ Web interface is available at [http://localhost:8384/](http://localhost:8384/).
 
 ### Additional Software
 
-```sh
-sudo pacman -S nautilus mpv gwenview gimp vlc
-```
-
 `nautilus`: file explorer
 `mpv`: high performance video viewer
 `gwenview`: image viewer
 `gimp`: image editor
 `vlc`: versatile video viewer
+`easyeffects` and `lsp-plugins`: audio equalizer with GUI
+
+```sh
+sudo pacman -S ...
+```
 
 Install `xdg-terminal-exec` to allow Nautilus executing terminal apps like
 Neovim and edit `.config/xdg-terminals.list` accordingly.

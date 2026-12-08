@@ -13,6 +13,7 @@ exec_always autotiling-rs
 exec waybar
 exec tmux start-server
 exec playerctld daemon
+exec easyeffects --hide-window
 exec dunst
 
 set $w1 "1:1"
@@ -42,10 +43,10 @@ assign [app_id="signal"] $wa4
 assign [class="Spotify"] $wa5
 
 # swaymsg -t get_outputs
-workspace $w1 output DP-3
-workspace $w2 output DP-3
-workspace $wa4 output DP-1
-workspace $wa5 output DP-1
+workspace $w1 output HDMI-A-1
+workspace $w2 output HDMI-A-1
+workspace $wa4 output DP-3
+workspace $wa5 output DP-3
 
 input * {
     xkb_layout "us"
@@ -74,16 +75,6 @@ output * {
 
 output DP-3 {
     pos 0 280
-}
-
-output HDMI-A-1 {
-    pos 1920 0
-}
-
-# Laptop
-
-output eDP-1 {
-    pos 0 0
 }
 
 output HDMI-A-1 {
