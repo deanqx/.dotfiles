@@ -518,9 +518,11 @@
 
 #+begin_src emacs-lisp
   (with-eval-after-load 'org
-    (setq org-preview-latex-default-process 'dvisvgm
-          org-startup-with-latex-preview t)
-    (plist-put org-format-latex-options :scale 1.3)
+    (setq org-preview-latex-default-process 'dvipng)
+    (setq org-startup-with-latex-preview t)
+    (setq org-preview-latex-image-directory
+          (expand-file-name ".cache/ltximg/" user-emacs-directory))
+    (plist-put org-format-latex-options :scale 1.8)
     (plist-put org-format-latex-options :background "Transparent")
 
     (defun qx/org-latex-preview-mask (beg end &rest _)
