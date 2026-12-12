@@ -67,6 +67,14 @@ input "type:touchpad" {
     click_method clickfinger  # or buttonareas
 }
 
+focus_follows_mouse yes
+mouse_warping none
+
+# native Wayland windows
+for_window [app_id=".*"] mouse_warping container, focus, mouse_warping none
+# XWayland (X11) windows
+for_window [class=".*"] mouse_warping container, focus, mouse_warping none
+
 output * {
     # scaling not working correctly with X11 apps
     # scale 1.0666666
