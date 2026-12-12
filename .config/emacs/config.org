@@ -10,7 +10,7 @@
   - [[#evil-mode-vim-keybindings][Evil Mode (vim keybindings)]]
   - [[#keybindings][Keybindings]]
 - [[#colors-and-font][Colors and Font]]
-- [[#completion-ui][Completion UI]]
+- [[#minibuffer-ui][Minibuffer UI]]
   - [[#preview-attributes][Preview attributes]]
   - [[#fuzzy-finding][Fuzzy Finding]]
 - [[#editor][Editor]]
@@ -18,6 +18,7 @@
   - [[#undo-tree][Undo Tree]]
   - [[#multiple-cursors][Multiple Cursors]]
   - [[#completion-popup-ui][Completion Popup UI]]
+  - [[#context-action-embark][Context action: Embark]]
   - [[#search-consult][Search: Consult]]
   - [[#code-highlighting][Code Highlighting]]
   - [[#lsp][LSP]]
@@ -131,7 +132,7 @@
     (setq evil-collection-mode-list '(dashboard dired magit ibuffer pass))
     (evil-collection-init))
 
-  ;; Replicate Vim behaviour
+  ;;; Replicate Vim behaviour
 
   ;; Unlink Evil registers from system clipboard
   (setq select-enable-clipboard nil)
@@ -166,6 +167,10 @@
     (keymap-set evil-normal-state-map "SPC y y" "\" + y y")
     (keymap-set evil-visual-state-map "SPC y"   "\" + y")
     (keymap-set evil-normal-state-map "SPC Y"   "\" + Y"))
+
+  ;; also used for grep
+  (keymap-global-set "M-n" #'next-error)
+  (keymap-global-set "M-p" #'previous-error)
 
   (use-package general
     :ensure (:wait t)
@@ -257,13 +262,17 @@
      '(line-number ((t (:foreground "#666666"))))))
 #+end_src
 
-* Completion UI
+* Minibuffer UI
 
 #+begin_src emacs-lisp
   (defun qx/minibuffer-kill-to-start ()
     "Delete from the prompt to point, like C-u in a shell."
     (interactive)
     (delete-region (minibuffer-prompt-end) (point)))
+
+  (with-eval-after-load 'transient
+    ;; fix: magit help window not closung with esc
+    (keymap-set transient-map "<escape>" #'transient-quit-one))
 
   (use-package dired
     :ensure nil
@@ -358,6 +367,18 @@
     (:map corfu-map ("RET" . nil))
     :init
     (global-corfu-mode))
+#+end_src
+
+** Context action: Embark
+
+#+begin_src emacs-lisp
+  (use-package embark
+    :ensure t
+    :bind ("C-." . embark-act))
+
+  (use-package embark-consult
+    :ensure t
+    :after (embark consult))
 #+end_src
 
 ** Search: Consult
@@ -493,7 +514,7 @@
   (add-hook 'org-mode-hook
             (lambda ()
               (org-indent-mode -1)
-              ;; fix return is not following links
+              ;; fix: return is not following links
               (evil-local-set-key 'normal (kbd "RET") #'org-open-at-point)))
 #+end_src
 
@@ -518,11 +539,13 @@
 
 #+begin_src emacs-lisp
   (with-eval-after-load 'org
-    (setq org-preview-latex-default-process 'dvipng)
+    (setq org-preview-latex-default-process 'dvisvgm)
+    (add-to-list 'org-latex-packages-alist
+                 '("" "tikz" t))
     (setq org-startup-with-latex-preview t)
     (setq org-preview-latex-image-directory
           (expand-file-name ".cache/ltximg/" user-emacs-directory))
-    (plist-put org-format-latex-options :scale 1.8)
+    (plist-put org-format-latex-options :scale 1.5)
     (plist-put org-format-latex-options :background "Transparent")
 
     (defun qx/org-latex-preview-mask (beg end &rest _)
