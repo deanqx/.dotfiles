@@ -15,6 +15,7 @@
   - [[#fuzzy-finding][Fuzzy Finding]]
 - [[#editor][Editor]]
   - [[#indentation][Indentation]]
+  - [[#mode-line][Mode Line]]
   - [[#undo-tree][Undo Tree]]
   - [[#multiple-cursors][Multiple Cursors]]
   - [[#completion-popup-ui][Completion Popup UI]]
@@ -97,7 +98,6 @@
 
   (setq inhibit-startup-screen t)
   (setq initial-scratch-message "")
-  (setq mode-line-collapse-minor-modes t)
   (setq compile-command "")
   (setq ediff-highlight-all-diffs t)
   (setq ediff-split-window-function 'split-window-horizontally)
@@ -329,6 +329,25 @@
     :hook ((prog-mode text-mode conf-mode) . dtrt-indent-mode)
     :custom
     (dtrt-indent-verbosity 0))
+#+end_src
+
+** Mode Line
+
+#+begin_src emacs-lisp
+  (setq mode-line-collapse-minor-modes t)
+
+  (column-number-mode 1)
+
+  ;; Selection size in characters
+  (defun qx/selection-size ()
+    (when (use-region-p)
+      (let ((n (abs (- (point) (mark)))))
+        ;; Evil's visual char selection includes the char under the cursor
+        (when (and (bound-and-true-p evil-mode) (evil-visual-state-p))
+          (setq n (1+ n)))
+        (format " [%d sel]" n))))
+
+  (add-to-list 'mode-line-position '(:eval (qx/selection-size)) t)
 #+end_src
 
 ** Undo Tree
