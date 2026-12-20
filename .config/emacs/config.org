@@ -25,7 +25,6 @@
   - [[#lsp][LSP]]
   - [[#spell-checking][Spell checking]]
   - [[#grammar][Grammar]]
-  - [[#markdown][Markdown]]
   - [[#org-mode][Org Mode]]
 - [[#tools][Tools]]
   - [[#git-magit][Git: Magit]]
@@ -257,6 +256,7 @@
      `(org-code ((t (:background ,bg))))
      `(org-verbatim ((t (:background ,bg))))
      `(markdown-code-face ((t (:background ,bg))))
+     '(markdown-header-delimiter-face ((t (:foreground "#5c6370" :weight normal))))
      `(magit-diff-context-highlight ((t (:background ,bg))))
      '(font-lock-doc-face ((t (:foreground "#aaaaaa"))))
      '(line-number ((t (:foreground "#666666"))))))
@@ -437,14 +437,33 @@
       (treesit-install-language-grammar 'typst)))
 
   (use-package yaml-mode
-    :ensure t
-    )
+    :ensure t)
 
   (use-package highlight-indent-guides
     :ensure t
     :config
     (setq highlight-indent-guides-method 'character)
     (add-hook 'text-mode-hook 'highlight-indent-guides-mode))
+
+  (defun qx/markdown-setup ()
+    "Buffer-local settings for Markdown."
+    (setq-local fill-column 80)
+    (visual-line-mode 1)
+    (display-fill-column-indicator-mode 1))
+
+  (use-package markdown-mode
+    :ensure t
+    :hook (markdown-mode . qx/markdown-setup)
+    :custom-face
+    (markdown-header-face-1 ((t (:foreground "#e06c75" :weight bold))))
+    (markdown-header-face-2 ((t (:foreground "#e5c07b" :weight bold))))
+    (markdown-header-face-3 ((t (:foreground "#98c379" :weight bold))))
+    (markdown-header-face-4 ((t (:foreground "#61afef" :weight bold)))))
+
+  (use-package hl-todo
+    :ensure t
+    :config
+    (global-hl-todo-mode 1))
 #+end_src
 
 ** LSP
@@ -509,20 +528,6 @@
                                    "/usr/share/languagetool:/usr/share/java/languagetool/*"))
     (languagetool-console-command "org.languagetool.commandline.Main")
     (languagetool-server-command "org.languagetool.server.HTTPServer"))
-#+end_src
-
-** Markdown
-
-#+begin_src emacs-lisp
-  (defun qx/markdown-setup ()
-    "Buffer-local settings for Markdown."
-    (setq-local fill-column 80)
-    (visual-line-mode 1)
-    (display-fill-column-indicator-mode 1))
-
-  (use-package markdown-mode
-    :ensure t
-    :hook (markdown-mode . qx/markdown-setup))
 #+end_src
 
 ** Org Mode
