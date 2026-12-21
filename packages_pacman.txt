@@ -6,6 +6,7 @@ ffmpeg
 firefox
 foot
 fuzzel
+gcr
 gnome-themes-extra
 grim
 htop
