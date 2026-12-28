@@ -13,7 +13,6 @@ exec_always autotiling-rs
 exec waybar
 exec tmux start-server
 exec playerctld daemon
-exec easyeffects --hide-window
 exec dunst
 
 set $w1 "1:1"
