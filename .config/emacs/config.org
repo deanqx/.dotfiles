@@ -150,6 +150,16 @@
               (when (and (eq major-mode 'fundamental-mode)
                          (not (string-prefix-p " " (buffer-name))))
                 (display-line-numbers-mode 1))))
+
+  (defun qx/evil-mouse-include-cursor (&rest _args)
+    "Include the character under the cursor block after a left-to-right mouse drag."
+    (when (and (bound-and-true-p evil-local-mode)
+               (evil-visual-state-p)
+               (> (point) (mark))
+               (not (eolp)))
+      (forward-char 1)))
+
+  (advice-add 'mouse-set-region :after #'qx/evil-mouse-include-cursor)
 #+end_src
 
 ** Keybindings
