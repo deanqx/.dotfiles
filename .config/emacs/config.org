@@ -5,7 +5,7 @@
 
 * Table of Contents :toc:
 - [[#code-dependencies][Code Dependencies]]
-  - [[#package-manager][Package Manager]]
+  - [[#package-manager-elpaca][Package Manager: Elpaca]]
   - [[#configure-built-in-emacs-features][Configure built-in Emacs features]]
   - [[#evil-mode-vim-keybindings][Evil Mode (vim keybindings)]]
   - [[#keybindings][Keybindings]]
@@ -34,11 +34,11 @@
 
 * Code Dependencies
 
-** Package Manager
+** Package Manager: Elpaca
 
 #+begin_src emacs-lisp
   ;;; config.el --- -*- lexical-binding: t; -*-
-  ;; NEVER EDIT config.el ONLY config.org
+  ;;; NEVER EDIT config.el ONLY config.org
 
   (defvar elpaca-installer-version 0.12)
   (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
@@ -86,6 +86,18 @@
   (elpaca elpaca-use-package
     ;; Enable use-package :ensure support for Elpaca.
     (elpaca-use-package-mode))
+
+  ;; Version lock file
+  (setq elpaca-lock-file (expand-file-name "elpaca-lock.eld" user-emacs-directory))
+  (add-to-list 'elpaca-menu-functions #'elpaca-menu-lock-file)
+
+  (defun qx/elpaca-write-lock-once ()
+    (remove-hook 'elpaca-post-queue-hook #'my/elpaca-write-lock-once)
+    (elpaca-write-lock-file elpaca-lock-file))
+
+  (advice-add 'elpaca-update-all :before
+              (lambda (&rest _)
+                (add-hook 'elpaca-post-queue-hook #'qx/elpaca-write-lock-once)))
 #+end_src
 
 ** Configure built-in Emacs features
